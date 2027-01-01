@@ -45,7 +45,7 @@ function fabric(seed, col, scale = .16, k = 1.6, vary = .3) {
 }
 
 // materiais PBR fotografados (pasta pbr/): arquivo, tamanho real em metros, força do relevo, cor padrão
-const PBR = { walnut: ['cerejeira', 1, .8], oakTop: ['carvalho', 1.1, .8], oak: ['carvalho', 1.4, .6], cimento: ['cimento', 2.5, .8], jardineira: ['concreto', 2.2, .7], paver: ['paver', .8, 1], grama: ['grama', 2, 1], cor1: ['veludo', .35, 1, 0xb3192b], cor2: ['veludo', .35, 1, 0xc8922f], cor3: ['veludo', .35, 1, 0x7d8e3a], lombada: ['lombadas', 1, 0] };
+const PBR = { walnut: ['cerejeira', 1, .8], oakTop: ['carvalho', 1.1, .8], oak: ['carvalho', 1.4, .6], cimento: ['cimento', 2.5, .8], jardineira: ['concreto', 2.2, .7], paver: ['paver', .8, 1], grama: ['grama', 2, 1, 0x42592b], cor1: ['veludo', .35, 1, 0xb3192b], cor2: ['veludo', .35, 1, 0xc8922f], cor3: ['veludo', .35, 1, 0x7d8e3a], lombada: ['lombadas', 1, 0] };
 export async function fotos() {
   const C = {}, img = async (n, srgb) => { const i = new Image(); i.src = 'pbr/' + n + '.webp'; await i.decode(); return { i, srgb }; }, U = [...new Set(Object.values(PBR).map(v => v[0]))], O = {};
   await Promise.all(U.map(async f => { const so = f === 'lombadas'; const [d, n, r] = await Promise.all([img(f + '_d', true), so ? null : img(f + '_n'), so ? null : img(f + '_r')]); const c = document.createElement('canvas'); c.width = c.height = 64; const x = c.getContext('2d'); x.drawImage(d.i, 0, 0, 64, 64); const q = x.getImageData(0, 0, 64, 64).data, a = [0, 0, 0]; for (let i = 0; i < q.length; i += 4) for (let e = 0; e < 3; e++) a[e] += (q[i + e] / 255) ** 2.2 / 4096; C[f] = { d, n, r, a }; }));

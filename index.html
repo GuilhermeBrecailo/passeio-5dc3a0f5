@@ -45,8 +45,9 @@ button[aria-pressed=true],button[aria-current=true]{background:#f3ece1;color:#2a
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
 <script src="bake.js"></script>
 <script type="module">
-// com pontos de render no apto.json, abre no modo Render; senão, direto no passeio
+// abre sempre andando; com pontos de render no apto.json, ganha o botão Render, que mostra a foto mais próxima
 const q = new URLSearchParams(location.search), j = await fetch('apto.json', { cache: 'no-store' }).then(r => r.json()).catch(() => ({})); if (j.titulo) document.querySelector('#load h2').textContent = j.titulo;
-let ok = false; if (j.render && !['still', 'bake', 'glb', 'pano', 'andar'].some(k => q.has(k))) ok = await import('./render.js').then(m => m.default(j)).catch(e => { console.error(e); document.body.classList.remove('rd'); return false; }); if (!ok) import('./app.js');
+await import('./app.js'); if (j.render && !['bake', 'glb', 'pano'].some(k => q.has(k))) { while (!window.READY) await new Promise(r => setTimeout(r, 100));
+  const b = Object.assign(document.createElement('button'), { id: 'foto', textContent: 'Render' }); b.onclick = async () => { b.disabled = true; try { const { P, CAM, LG } = AP; if (!window.RD) await (await import('./render.js')).default(); if (window.RD) { window.PAUSA = true; await RD.abre(P.x, P.z, LG.night); } } catch (e) { console.error(e); window.PAUSA = false; document.body.classList.remove('rd'); } b.disabled = false; }; document.getElementById('lado').prepend(b); }
 </script>
 </body></html>
