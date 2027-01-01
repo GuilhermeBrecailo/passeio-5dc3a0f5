@@ -235,7 +235,7 @@ export function build(D0, rs = 1) {
     }); for (const p of pieces.slice(n0)) p.vao = 1; }
 
   // ---------- móveis ----------
-  const K = { THREE, V, H, at, inGroup, quad, box, mesh, rbox, cyl, tube, lathe, loft, spotAt, led, light, slats, plant, pot, curtain, books, bottle, foldStack, basket, handleBasket, textos: D.textos ??= [], wireBasket, spray, pump, rnd, rr, col, uso, espelho, wp }, CAT = catalogo(K), pes = [], focos = [];
+  const K = { THREE, V, H, at, inGroup, quad, box, mesh, rbox, cyl, tube, lathe, loft, spotAt, led, light, slats, plant, pot, curtain, books, bottle, foldStack, basket, handleBasket, textos: D.textos ??= [], pbr: D.pbr, wireBasket, spray, pump, rnd, rr, col, uso, espelho, wp }, CAT = catalogo(K), pes = [], focos = [];
   const fx2 = (f, a, b) => [f(a), f(b)].sort((p, q) => p - q).map(v => v.toFixed(2)).join(' a ');
   const SOLTO = /^(tapete|cobertura|trilho|ripado|letreiro|quadro|espelho|pendente|ar|aereo|tv|caixas)$/;
   D.moveis.forEach((o, n) => { const nm = `móvel ${n + 1} (${o.t}${o.c ? ' em ' + o.c : ''})`, T = CAT[o.t]; if (!T) return avisos.push(`${nm}: tipo não existe. Tipos: ${Object.keys(CAT).join(' ')}`); o = { ...T.d, ...o }; let x, z, ry;

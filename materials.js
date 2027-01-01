@@ -44,7 +44,15 @@ function fabric(seed, col, scale = .16, k = 1.6, vary = .3) {
   return tex(512, 512, (u, v) => { const a = u * N, b = v * N, o = (Math.floor(a) + Math.floor(b)) & 1, w = o ? Math.sin((a % 1) * Math.PI) : Math.sin((b % 1) * Math.PI), f = n(u * 220, v * 220, 220, 220), l = n.fbm(u * 8, v * 8, 8, 8, 3), t = 1 + vary * ((w - .6) * .45 + (f - .5) * .5 + (l - .5) * .35); return { c: C.map(e => e * t), h: w + f * .5 }; }, k, [scale, scale]);
 }
 
-export function makeMaterials(cores = {}, textos = [], vidro) {
+// materiais PBR fotografados (pasta pbr/): arquivo, tamanho real em metros, força do relevo, cor padrão
+const PBR = { walnut: ['cerejeira', 1, .8], oakTop: ['carvalho', 1.1, .8], oak: ['carvalho', 1.4, .6], cimento: ['cimento', 2.5, .8], jardineira: ['concreto', 2.2, .7], paver: ['paver', .8, 1], grama: ['grama', 2, 1], cor1: ['veludo', .35, 1, 0xb3192b], cor2: ['veludo', .35, 1, 0xc8922f], cor3: ['veludo', .35, 1, 0x7d8e3a], lombada: ['lombadas', 1, 0] };
+export async function fotos() {
+  const C = {}, img = async (n, srgb) => { const i = new Image(); i.src = 'pbr/' + n + '.webp'; await i.decode(); return { i, srgb }; }, U = [...new Set(Object.values(PBR).map(v => v[0]))], O = {};
+  await Promise.all(U.map(async f => { const so = f === 'lombadas'; const [d, n, r] = await Promise.all([img(f + '_d', true), so ? null : img(f + '_n'), so ? null : img(f + '_r')]); const c = document.createElement('canvas'); c.width = c.height = 64; const x = c.getContext('2d'); x.drawImage(d.i, 0, 0, 64, 64); const q = x.getImageData(0, 0, 64, 64).data, a = [0, 0, 0]; for (let i = 0; i < q.length; i += 4) for (let e = 0; e < 3; e++) a[e] += (q[i + e] / 255) ** 2.2 / 4096; C[f] = { d, n, r, a }; }));
+  for (const [k, [f, m]] of Object.entries(PBR)) { const s = C[f], mk = o => { if (!o) return null; const t = new THREE.Texture(o.i); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(1 / m, 1 / m); t.anisotropy = 8; if (o.srgb) t.colorSpace = THREE.SRGBColorSpace; t.needsUpdate = true; return t; }; O[k] = { map: mk(s.d), normalMap: mk(s.n), roughnessMap: mk(s.r), avg: s.a }; }
+  return O;
+}
+export function makeMaterials(cores = {}, textos = [], vidro, FT) {
   const S = THREE.DoubleSide, N = {};
   const add = (k, p, t) => { const { nk = 1, bake = true, basic, ...q } = p; N[k] = { p: q, t, nk, bake, basic }; };
   const plain = (k, color, roughness = .5, metalness = 0, ex = {}) => add(k, { color, roughness, metalness, ...ex });
@@ -87,9 +95,10 @@ export function makeMaterials(cores = {}, textos = [], vidro) {
   [0xc9202f, 0xd9a441, 0x8a9a45, 0x262f42].forEach((c, i) => add('cor' + (i + 1), { roughness: .8, nk: .6 }, fabric(70 + i, c, .12)));
   plain('livro1', 0xe9e5dc, .8); plain('livro2', 0xcfc7b8, .8); plain('livro3', 0x3e5c55, .8); plain('livro4', 0x8d3b2e, .8); plain('jardineira', 0xa9aaa8, .8); plain('folha', 0x3f6b2c, .5, 0, { side: S }); plain('folha2', 0x55853a, .5, 0, { side: S });
   if (vidro) N.glass.p.opacity = vidro;
-  textos.forEach((o, i) => { add('texto' + i, { color: o.cor || 0xffffff, roughness: .8, transparent: true, bake: false, depthWrite: false }, paint(1024, Math.round(1024 * o.h / o.l), (x, w, h) => { const k = w / o.l; let y = 0; x.fillStyle = '#fff'; x.textAlign = 'center'; x.textBaseline = 'alphabetic'; for (const [t, a, b] of o.linhas) { y += (a * 1.0 + (o.vao ?? .045)) * k; x.font = (b ? 'bold ' : '') + a * 1.37 * k + 'px Tahoma, Verdana, sans-serif'; x.fillText(t, w / 2, y, w * .98); } })); });
+  textos.forEach((o, i) => { add('texto' + i, { color: o.cor || 0xffffff, roughness: .8, transparent: true, bake: false, depthWrite: false }, paint(1024, Math.round(1024 * o.h / o.l), (x, w, h) => { const k = w / o.l; let y = 0; x.fillStyle = 'rgba(255,255,255,.004)'; x.fillRect(0, 0, w, h); x.fillStyle = '#fff'; x.textAlign = 'center'; x.textBaseline = 'alphabetic'; for (const [t, a, b] of o.linhas) { y += (a * 1.0 + (o.vao ?? .045)) * k; x.font = (b ? 'bold ' : '') + a * 1.37 * k + 'px Tahoma, Verdana, sans-serif'; x.fillText(t, w / 2, y, w * .98); } })); });
   // piso vinílico em réguas de 18 x 120 cm
   { const n = noise(51), A = toHex(0x9a7550), B = toHex(0xcfae84); add('vinilico', { roughness: .42, nk: .35 }, tex(1024, 1024, (u, v) => { const a = u * 6, i = Math.floor(a), b = v + n(i * 5.3 + .5, 3.5, 999, 999), j = Math.floor(b), fx = (a - i) * .18, fy = (b - j) * 1.2, d = Math.min(fx, .18 - fx, fy, 1.2 - fy), r = n(i * 7.1 + .5, (j & 1) * 9.7 + .5, 999, 999), g = n(u * 200, v * 9, 200, 9), w = n.fbm(u * 24, v * 3, 24, 3, 3); if (d < .0012) return { c: [86, 66, 46], h: -1 }; const t = Math.max(0, Math.min(1, .5 + (r - .5) * .7 + (g - .5) * .3 + (w - .5) * .5)); return { c: [0, 1, 2].map(e => mix(A[e], B[e], t)), h: g * .4 }; }, .8, [1.08, 1.2])); }
+  if (FT) for (const [k, [, , nk, cor]] of Object.entries(PBR)) { const p = { roughness: FT[k].roughnessMap ? 1 : .55 }; if (cor) { const q = new THREE.Color(cor), a = FT[k].avg; p.color = q.setRGB(q.r / a[0], q.g / a[1], q.b / a[2]); } N[k] = { ...(N[k] || { bake: true }), p, t: FT[k], nk }; }
   // cores do apto.json: { material: "#rrggbb" }; nas texturas, corrige a cor média
   for (const [k, c] of Object.entries(cores)) if (N[k]) { const q = new THREE.Color(c); if (N[k].t) { const a = N[k].t.avg; q.setRGB(q.r / a[0], q.g / a[1], q.b / a[2]); } N[k].p.color = q; } else window.CORES_ERRO = (window.CORES_ERRO || []).concat(k);
   return N;

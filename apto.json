@@ -1,107 +1,653 @@
-{ "titulo": "Estação de Leitura - Praça das Letras", "pe": 2.48, "esp": 0.15, "fachada": "acm", "vidro": 0.2, "sol": [ -0.45, 0.75, 0.75 ], "comodos": [
-  { "id": "praca", "nome": "Praça", "externo": true, "r": [ -3, -0.65, 8.5, 8 ], "ver": [ 3.1, 7.2, 2, 1.2 ], "pisos": [
-    [ "grama", -3, -0.65, 8.5, 8, -0.185 ],
-    [ "paver", -1.5, -0.65, 7, 4.6, -0.18 ],
-    [ "paver", -1.5, -0.65, -0.5, 0.75, -0.03 ],
-    [ "paver", 4.5, -0.65, 7, 0.75, -0.03 ],
-    [ "jardineira", -1.5, 0.75, -0.5, 0.9, -0.03 ],
-    [ "jardineira", 4.5, 0.75, 7, 0.9, -0.03 ],
-    [ "cimento", -0.8, 0.9, 4.5, 4.3, -0.08 ],
-    [ "cimento", 4.5, 2.8, 6.3, 4, -0.03, -0.18 ],
-    [ "cimento", -0.5, -0.5, 4.5, 4, -0.03 ],
-    [ "cimento", 0, 0, 4, 2.5, -0.003 ] ], "area": 44.6, "rotulo": [ 2, 4.5 ], "cotas": [
-    [ 0, 0, 4, 2.5 ],
-    [ -0.5, -0.5, 4.5, 4 ],
-    [ 4.5, 2.8, 6.3, 4 ] ]
+{
+ "titulo": "Estação de Leitura - Praça das Letras",
+ "pe": 2.48,
+ "esp": 0.15,
+ "fachada": "acm",
+ "vidro": 0.2,
+ "sol": [
+  -0.45,
+  0.79,
+  0.75
+ ],
+ "comodos": [
+  {
+   "id": "praca",
+   "nome": "Praça",
+   "externo": true,
+   "r": [
+    -3,
+    -0.65,
+    8.5,
+    8
+   ],
+   "ver": [
+    3.1,
+    7.2,
+    2,
+    1.2
+   ],
+   "pisos": [
+    [
+     "grama",
+     -3,
+     -0.65,
+     8.5,
+     8,
+     -0.185
+    ],
+    [
+     "paver",
+     -1.5,
+     -0.65,
+     7,
+     4.6,
+     -0.18
+    ],
+    [
+     "paver",
+     -1.5,
+     -0.65,
+     -0.5,
+     0.75,
+     -0.03
+    ],
+    [
+     "paver",
+     4.5,
+     -0.65,
+     7,
+     0.75,
+     -0.03
+    ],
+    [
+     "jardineira",
+     -1.5,
+     0.75,
+     -0.5,
+     0.9,
+     -0.03
+    ],
+    [
+     "jardineira",
+     4.5,
+     0.75,
+     7,
+     0.9,
+     -0.03
+    ],
+    [
+     "cimento",
+     -0.8,
+     0.9,
+     4.5,
+     4.3,
+     -0.08
+    ],
+    [
+     "cimento",
+     4.5,
+     2.8,
+     6.3,
+     4,
+     -0.03,
+     -0.18
+    ],
+    [
+     "cimento",
+     -0.5,
+     -0.5,
+     4.5,
+     4,
+     -0.03
+    ],
+    [
+     "cimento",
+     0,
+     0,
+     4,
+     2.5,
+     -0.003
+    ]
+   ],
+   "area": 44.6,
+   "rotulo": [
+    2,
+    4.5
+   ],
+   "cotas": [
+    [
+     0,
+     0,
+     4,
+     2.5
+    ],
+    [
+     -0.5,
+     -0.5,
+     4.5,
+     4
+    ],
+    [
+     4.5,
+     2.8,
+     6.3,
+     4
+    ]
+   ]
   },
-  { "id": "mini", "nome": "Minibiblioteca", "r": [ 0.15, 0.15, 3.85, 2.35 ], "area": 10, "piso": "cimento", "parede": "acmcinza", "teto": "acmclaro", "sanca": false, "spots": false, "rodape": false, "ver": [ 1.2, 2.1, 2.3, 0.2 ]
-  } ], "vistas": [
-  [ "Lateral direita", 6.6, 5.2, 3, 1.4 ],
-  [ "Lateral esquerda", -2, 5.2, 1.4, 1.4 ],
-  [ "Leitura", 0.5, 1.2, 3.8, 1.6 ] ], "aberturas": [
-  { "t": "correr", "c": "mini", "lado": "baixo", "em": 1.575, "l": 2.85, "y": [ 0, 2.2 ], "folhas": 3, "abre": "dir"
+  {
+   "id": "mini",
+   "nome": "Minibiblioteca",
+   "r": [
+    0.15,
+    0.15,
+    3.85,
+    2.35
+   ],
+   "area": 10,
+   "piso": "cimento",
+   "parede": "acmcinza",
+   "teto": "acmclaro",
+   "sanca": false,
+   "spots": false,
+   "rodape": false,
+   "ver": [
+    1.2,
+    2.1,
+    2.3,
+    0.2
+   ]
+  }
+ ],
+ "vistas": [
+  [
+   "Lateral direita",
+   6.6,
+   5.2,
+   3,
+   1.4
+  ],
+  [
+   "Lateral esquerda",
+   -2,
+   5.2,
+   1.4,
+   1.4
+  ],
+  [
+   "Leitura",
+   0.5,
+   1.2,
+   3.8,
+   1.6
+  ]
+ ],
+ "aberturas": [
+  {
+   "t": "correr",
+   "c": "mini",
+   "lado": "baixo",
+   "em": 1.575,
+   "l": 2.85,
+   "y": [
+    0,
+    2.2
+   ],
+   "folhas": 3,
+   "abre": "dir"
   },
-  { "t": "janela", "c": "mini", "lado": "esq", "em": 1.425, "l": 1.85, "y": [ 0, 2.2 ], "folhas": 2, "travessa": false
+  {
+   "t": "janela",
+   "c": "mini",
+   "lado": "esq",
+   "em": 1.425,
+   "l": 1.85,
+   "y": [
+    0,
+    2.2
+   ],
+   "folhas": 2,
+   "travessa": false
   },
-  { "t": "janela", "c": "mini", "lado": "dir", "em": 1, "l": 1, "y": [ 0, 2.2 ], "folhas": 1, "travessa": false
-  } ], "moveis": [
-  { "t": "livros", "c": "mini", "lado": "cima", "em": 0.6125, "l": 0.925, "mat": "cor4"
+  {
+   "t": "janela",
+   "c": "mini",
+   "lado": "dir",
+   "em": 1,
+   "l": 1,
+   "y": [
+    0,
+    2.2
+   ],
+   "folhas": 1,
+   "travessa": false
+  }
+ ],
+ "moveis": [
+  {
+   "t": "livros",
+   "c": "mini",
+   "lado": "cima",
+   "em": 0.6125,
+   "l": 0.925,
+   "mat": "cor4"
   },
-  { "t": "livros", "c": "mini", "lado": "cima", "em": 1.5375, "l": 0.925
+  {
+   "t": "livros",
+   "c": "mini",
+   "lado": "cima",
+   "em": 1.5375,
+   "l": 0.925
   },
-  { "t": "livros", "c": "mini", "lado": "cima", "em": 2.4625, "l": 0.925
+  {
+   "t": "livros",
+   "c": "mini",
+   "lado": "cima",
+   "em": 2.4625,
+   "l": 0.925
   },
-  { "t": "livros", "c": "mini", "lado": "cima", "em": 3.3875, "l": 0.925, "mat": "cor4"
+  {
+   "t": "livros",
+   "c": "mini",
+   "lado": "cima",
+   "em": 3.3875,
+   "l": 0.925,
+   "mat": "cor4"
   },
-  { "t": "puff", "p": [ 0.46, 2 ], "mat": "cor2", "frente": "cima"
+  {
+   "t": "puff",
+   "p": [
+    0.46,
+    2
+   ],
+   "mat": "cor2",
+   "frente": "cima"
   },
-  { "t": "puff", "p": [ 1.06, 2 ], "mat": "cor3", "frente": "cima"
+  {
+   "t": "puff",
+   "p": [
+    1.06,
+    2
+   ],
+   "mat": "cor3",
+   "frente": "cima"
   },
-  { "t": "puff", "p": [ 3.46, 1.95 ], "mat": "cor1", "giro": 225
+  {
+   "t": "puff",
+   "p": [
+    3.46,
+    1.95
+   ],
+   "mat": "cor1",
+   "giro": 225
   },
-  { "t": "trilho", "p": [ 2, 0.75 ], "y": 2.48
+  {
+   "t": "trilho",
+   "p": [
+    2,
+    0.75
+   ],
+   "y": 2.48
   },
-  { "t": "trilho", "p": [ 2, 1.75 ], "y": 2.48
+  {
+   "t": "trilho",
+   "p": [
+    2,
+    1.75
+   ],
+   "y": 2.48
   },
-  { "t": "cobertura", "p": [ 2, 1.25 ], "l": 4.8, "f": 3.3, "y": 2.515
+  {
+   "t": "cobertura",
+   "p": [
+    2,
+    1.25
+   ],
+   "l": 4.8,
+   "f": 3.3,
+   "y": 2.515
   },
-  { "t": "ripado", "p": [ 3.5, 2.515 ], "l": 1
+  {
+   "t": "ripado",
+   "p": [
+    3.5,
+    2.515
+   ],
+   "l": 1
   },
-  { "t": "ripado", "p": [ 4.015, 2 ], "l": 1, "frente": "dir"
+  {
+   "t": "ripado",
+   "p": [
+    4.015,
+    2
+   ],
+   "l": 1,
+   "frente": "dir"
   },
-  { "t": "brise", "p": [ 0.325, 2.9 ], "alturas": [ 2.8, 3, 2.75, 2.95, 2.85, 3, 2.75, 2.85, 2.9, 3, 2.75, 2.85, 3, 2.75, 2.9 ]
+  {
+   "t": "brise",
+   "p": [
+    0.325,
+    2.9
+   ],
+   "alturas": [
+    2.8,
+    3,
+    2.75,
+    2.95,
+    2.85,
+    3,
+    2.75,
+    2.85,
+    2.9,
+    3,
+    2.75,
+    2.85,
+    3,
+    2.75,
+    2.9
+   ]
   },
-  { "t": "brise", "p": [ -0.4, 2.175 ], "l": 1.45, "frente": "esq", "alturas": [ 2.8, 2.95, 3, 2.9, 2.8, 2.85, 3, 2.8, 2.9, 2.8, 3, 2.8, 2.9, 3, 2.8 ]
+  {
+   "t": "brise",
+   "p": [
+    -0.4,
+    2.175
+   ],
+   "l": 1.45,
+   "frente": "esq",
+   "alturas": [
+    2.8,
+    2.95,
+    3,
+    2.9,
+    2.8,
+    2.85,
+    3,
+    2.8,
+    2.9,
+    2.8,
+    3,
+    2.8,
+    2.9,
+    3,
+    2.8
+   ]
   },
-  { "t": "letreiro", "p": [ 3.5, 2.545 ], "l": 0.94, "h": 1.55, "y": 0.8, "linhas": [
-    [ "Bituruna", 0.13, 1 ],
-    [ "bem cuidada", 0.035 ],
-    [ "PRAÇA DO FOGO", 0.05 ],
-    [ "", 0.02 ],
-    [ "ESTAÇÃO DE LEITURA", 0.07 ],
-    [ "PRAÇA DAS LETRAS", 0.07 ],
-    [ "", 0.03 ],
-    [ "Pegue", 0.045 ],
-    [ "Leia", 0.045 ],
-    [ "Devolva", 0.045 ],
-    [ "Compartilhe", 0.045 ],
-    [ "Troque", 0.045 ],
-    [ "", 0.03 ],
-    [ "Parceria:", 0.045 ],
-    [ "Prefeitura Municipal", 0.045 ],
-    [ "C.E.C.M Novo Milênio", 0.045 ] ], "vao": 0.022
+  {
+   "t": "letreiro",
+   "p": [
+    3.5,
+    2.545
+   ],
+   "l": 0.94,
+   "h": 1.55,
+   "y": 0.8,
+   "linhas": [
+    [
+     "Bituruna",
+     0.13,
+     1
+    ],
+    [
+     "bem cuidada",
+     0.035
+    ],
+    [
+     "PRAÇA DO FOGO",
+     0.05
+    ],
+    [
+     "",
+     0.02
+    ],
+    [
+     "ESTAÇÃO DE LEITURA",
+     0.07
+    ],
+    [
+     "PRAÇA DAS LETRAS",
+     0.07
+    ],
+    [
+     "",
+     0.03
+    ],
+    [
+     "Pegue",
+     0.045
+    ],
+    [
+     "Leia",
+     0.045
+    ],
+    [
+     "Devolva",
+     0.045
+    ],
+    [
+     "Compartilhe",
+     0.045
+    ],
+    [
+     "Troque",
+     0.045
+    ],
+    [
+     "",
+     0.03
+    ],
+    [
+     "Parceria:",
+     0.045
+    ],
+    [
+     "Prefeitura Municipal",
+     0.045
+    ],
+    [
+     "C.E.C.M Novo Milênio",
+     0.045
+    ]
+   ],
+   "vao": 0.022
   },
-  { "t": "letreiro", "p": [ 4.045, 2 ], "l": 0.94, "h": 1.55, "y": 0.8, "frente": "dir", "linhas": [
-    [ "Bituruna", 0.13, 1 ],
-    [ "bem cuidada", 0.035 ],
-    [ "PRAÇA DO FOGO", 0.05 ],
-    [ "", 0.02 ],
-    [ "ESTAÇÃO DE LEITURA", 0.07 ],
-    [ "PRAÇA DAS LETRAS", 0.07 ],
-    [ "", 0.03 ],
-    [ "Pegue", 0.045 ],
-    [ "Leia", 0.045 ],
-    [ "Devolva", 0.045 ],
-    [ "Compartilhe", 0.045 ],
-    [ "Troque", 0.045 ],
-    [ "", 0.03 ],
-    [ "Parceria:", 0.045 ],
-    [ "Prefeitura Municipal", 0.045 ],
-    [ "C.E.C.M Novo Milênio", 0.045 ] ], "vao": 0.022
+  {
+   "t": "letreiro",
+   "p": [
+    4.045,
+    2
+   ],
+   "l": 0.94,
+   "h": 1.55,
+   "y": 0.8,
+   "frente": "dir",
+   "linhas": [
+    [
+     "Bituruna",
+     0.13,
+     1
+    ],
+    [
+     "bem cuidada",
+     0.035
+    ],
+    [
+     "PRAÇA DO FOGO",
+     0.05
+    ],
+    [
+     "",
+     0.02
+    ],
+    [
+     "ESTAÇÃO DE LEITURA",
+     0.07
+    ],
+    [
+     "PRAÇA DAS LETRAS",
+     0.07
+    ],
+    [
+     "",
+     0.03
+    ],
+    [
+     "Pegue",
+     0.045
+    ],
+    [
+     "Leia",
+     0.045
+    ],
+    [
+     "Devolva",
+     0.045
+    ],
+    [
+     "Compartilhe",
+     0.045
+    ],
+    [
+     "Troque",
+     0.045
+    ],
+    [
+     "",
+     0.03
+    ],
+    [
+     "Parceria:",
+     0.045
+    ],
+    [
+     "Prefeitura Municipal",
+     0.045
+    ],
+    [
+     "C.E.C.M Novo Milênio",
+     0.045
+    ]
+   ],
+   "vao": 0.022
   },
-  { "t": "jardineira", "p": [ 3.52, 2.71 ], "l": 0.88
+  {
+   "t": "jardineira",
+   "p": [
+    3.52,
+    2.71
+   ],
+   "l": 0.88
   },
-  { "t": "jardineira", "p": [ 4.24, 1.96 ], "l": 0.88, "frente": "dir"
+  {
+   "t": "jardineira",
+   "p": [
+    4.24,
+    1.96
+   ],
+   "l": 0.88,
+   "frente": "dir"
   },
-  { "t": "jardineira", "p": [ 4.24, 0.93 ], "l": 0.88, "frente": "dir"
+  {
+   "t": "jardineira",
+   "p": [
+    4.24,
+    0.93
+   ],
+   "l": 0.88,
+   "frente": "dir"
   },
-  { "t": "jardineira", "p": [ -0.24, 0.93 ], "l": 0.88, "frente": "esq"
+  {
+   "t": "jardineira",
+   "p": [
+    -0.24,
+    0.93
+   ],
+   "l": 0.88,
+   "frente": "esq"
   },
-  { "t": "banco", "p": [ 0.34, 3.27 ]
+  {
+   "t": "banco",
+   "p": [
+    0.34,
+    3.27
+   ]
   },
-  { "t": "banco", "p": [ 5.35, 1.22 ]
+  {
+   "t": "banco",
+   "p": [
+    5.35,
+    1.22
+   ]
   },
-  { "t": "muro", "p": [ 2.75, -0.575 ], "l": 8.5, "h": 1.19
-  } ], "cores": { "walnut": "#5c3625", "oakTop": "#86502b", "alu": "#1c1d1f", "glass": "#8d949b", "paver": "#74392f", "cimento": "#8d8d8a"
- }, "fundo": "campo"
+  {
+   "t": "muro",
+   "p": [
+    2.75,
+    -0.575
+   ],
+   "l": 8.5,
+   "h": 1.19
+  }
+ ],
+ "cores": {
+  "oakTop": "#9a5f33",
+  "alu": "#1c1d1f"
+ },
+ "fundo": "campo",
+ "pbr": true,
+ "render": [
+  [
+   "Fachada",
+   3.1,
+   7.2,
+   2,
+   1.2
+  ],
+  [
+   "Lateral direita",
+   6.6,
+   5.2,
+   3,
+   1.4
+  ],
+  [
+   "Lateral esquerda",
+   -2,
+   5.2,
+   1.4,
+   1.4
+  ],
+  [
+   "Entrada",
+   2.3,
+   3.55,
+   2.3,
+   1,
+   1
+  ],
+  [
+   "Rampa",
+   5.5,
+   2.45,
+   3.4,
+   1.5
+  ],
+  [
+   "Interior",
+   2.05,
+   1.45,
+   2,
+   0.2,
+   1
+  ],
+  [
+   "Leitura",
+   0.62,
+   1.15,
+   3.6,
+   1.6,
+   1
+  ]
+ ]
 }

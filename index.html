@@ -44,5 +44,9 @@ button[aria-pressed=true],button[aria-current=true]{background:#f3ece1;color:#2a
 <div id="load" role="status"><h2>Passeio no apartamento</h2><div id="trk"><div id="bar"></div></div><p id="msg">Carregando</p></div>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
 <script src="bake.js"></script>
-<script type="module" src="app.js"></script>
+<script type="module">
+// com pontos de render no apto.json, abre no modo Render; senão, direto no passeio
+const q = new URLSearchParams(location.search), j = await fetch('apto.json', { cache: 'no-store' }).then(r => r.json()).catch(() => ({})); if (j.titulo) document.querySelector('#load h2').textContent = j.titulo;
+let ok = false; if (j.render && !['still', 'bake', 'glb', 'pano', 'andar'].some(k => q.has(k))) ok = await import('./render.js').then(m => m.default(j)).catch(e => { console.error(e); document.body.classList.remove('rd'); return false; }); if (!ok) import('./app.js');
+</script>
 </body></html>
